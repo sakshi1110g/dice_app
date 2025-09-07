@@ -1,0 +1,111 @@
+<html>
+<head>
+	<title> 🎲 Rolling Die App 🎲 </title>
+	<style>
+		body {
+			margin: 0;
+			font-family: "Poppins", sans-serif;
+			background: linear-gradient(135deg, #ff512f, #dd2476);
+			color: white;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			height: 100vh;
+			overflow: hidden;
+		}
+
+		h1 {
+			font-size: 55px;
+			margin-bottom: 30px;
+			text-shadow: 3px 3px 12px rgba(0,0,0,0.6);
+			animation: glow 2s infinite alternate;
+		}
+
+		@keyframes glow {
+			from { text-shadow: 0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #ff512f; }
+			to { text-shadow: 0 0 20px #fff, 0 0 40px #ff4b2b, 0 0 60px #ff0; }
+		}
+
+		form input[type="submit"] {
+			background: linear-gradient(135deg, #ffcc00, #ff8800);
+			border: none;
+			padding: 15px 45px;
+			font-size: 22px;
+			font-weight: bold;
+			border-radius: 14px;
+			cursor: pointer;
+			box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+			transition: all 0.3s ease;
+		}
+
+		form input[type="submit"]:hover {
+			transform: scale(1.15) rotate(-3deg);
+			box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+		}
+
+		img {
+			width: 260px;
+			height: auto;
+			margin-top: 40px;
+			filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6));
+			transition: transform 0.4s ease;
+		}
+
+		/* Dice Rolling Animation */
+		@keyframes rollDice {
+			0%   { transform: rotate(0deg) scale(1); }
+			25%  { transform: rotate(90deg) scale(1.2); }
+			50%  { transform: rotate(180deg) scale(0.9); }
+			75%  { transform: rotate(270deg) scale(1.2); }
+			100% { transform: rotate(360deg) scale(1); }
+		}
+
+		img.roll-animation {
+			animation: rollDice 0.6s ease-in-out;
+		}
+	</style>
+</head>
+<body>
+	<h1> 🎲 Roll the Die 🎲 </h1>
+	<form onsubmit="roll()">
+		<input type="submit" value="ROLL NOW 🚀"/>
+	</form>
+	<img src="./images/d1.png" id="im1"/>
+
+	<!-- 🎵 Dice roll sound (optional) -->
+	<audio id="dice-sound" src="dice-roll.mp3" preload="auto"></audio>
+
+	<script>
+		function roll() {
+			event.preventDefault();
+			let im1 = document.getElementById("im1");
+			let diceSound = document.getElementById("dice-sound");
+			let images = [
+				"./images/d1.png",
+				"./images/d2.png",
+				"./images/d3.png",
+				"./images/d4.png",
+				"./images/d5.png",
+				"./images/d6.png"
+			];
+			let r = parseInt(Math.random() * images.length);
+
+			// Play sound
+			if (diceSound) {
+				diceSound.currentTime = 0; 
+				diceSound.play();
+			}
+
+			// Trigger animation
+			im1.classList.add("roll-animation");
+
+			// Change image after animation delay
+			setTimeout(() => {
+				im1.src = images[r];
+				im1.classList.remove("roll-animation");
+			}, 600);
+		}
+	</script>
+</body>
+</html>
